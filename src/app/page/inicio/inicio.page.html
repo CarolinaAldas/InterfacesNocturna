@@ -1,0 +1,137 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>UrbanShoes</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="goToStore()">
+        <ion-icon name="bag-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero__content">
+      <p class="hero__tag">Nueva colección</p>
+      <h1 class="hero__title">Pisadas urbanas, estilo real.</h1>
+      <p class="hero__subtitle">Descubre sneakers y calzado casual con envío rápido.</p>
+
+      <div class="hero__actions">
+        <ion-button class="btn-primary" (click)="goToStore()">
+          Ver tienda
+          <ion-icon name="arrow-forward-outline" slot="end"></ion-icon>
+        </ion-button>
+
+        <ion-button fill="clear" class="btn-clear" (click)="scrollTo('featured')">
+          Destacados
+        </ion-button>
+      </div>
+    </div>
+
+    <div class="hero__art" aria-hidden="true">
+      <div class="shoe-card">
+        <div class="shoe-card__badge">-20%</div>
+        <div class="shoe-card__img">
+          <ion-icon name="walk-outline"></ion-icon>
+        </div>
+        <div class="shoe-card__meta">
+          <p class="shoe-card__name">Urban Runner</p>
+          <p class="shoe-card__price">$59.90</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search -->
+  <section class="block">
+    <ion-searchbar
+      placeholder="Buscar zapatos, marcas, colores..."
+      [value]="query"
+      (ionInput)="onSearch($event)"
+      inputmode="search"
+      debounce="250"
+    ></ion-searchbar>
+
+    <div class="quick">
+      <ion-chip
+        *ngFor="let cat of categories"
+        [outline]="selectedCategory !== cat.key"
+        [color]="selectedCategory === cat.key ? 'primary' : undefined"
+        (click)="selectCategory(cat.key)"
+      >
+        <ion-icon [name]="cat.icon" *ngIf="cat.icon"></ion-icon>
+        <ion-label>{{ cat.label }}</ion-label>
+      </ion-chip>
+
+      <ion-chip outline (click)="clearFilters()" [disabled]="!hasFilters">
+        <ion-icon name="close-circle-outline"></ion-icon>
+        <ion-label>Limpiar</ion-label>
+      </ion-chip>
+    </div>
+  </section>
+
+  <!-- Promos -->
+  <section class="block">
+    <div class="section-head">
+      <h2>Promos de hoy</h2>
+      <ion-button fill="clear" size="small" (click)="goToStore()">Ver más</ion-button>
+    </div>
+
+    
+  
+  </section>
+
+  <!-- Featured -->
+  <section class="block" id="featured">
+    <div class="section-head">
+      <h2>Destacados</h2>
+      <p class="muted">Seleccionados para ti</p>
+    </div>
+
+    <div class="grid">
+      <button
+        class="product"
+        type="button"
+        *ngFor="let p of filteredFeatured"
+        (click)="goToStore()"
+      >
+        <div class="product__img">
+          <ion-icon name="footsteps-outline"></ion-icon>
+          <span class="product__pill" *ngIf="p.badge">{{ p.badge }}</span>
+        </div>
+
+        <div class="product__info">
+          <p class="product__name">{{ p.name }}</p>
+          <p class="product__meta">{{ p.type }} • {{ p.color }}</p>
+
+          <div class="product__row">
+            <p class="product__price">\${{ p.price }}</p>
+            <div class="product__rating" aria-label="rating">
+              <ion-icon name="star"></ion-icon>
+              <span>{{ p.rating }}</span>
+            </div>
+          </div>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- Bottom CTA -->
+  <section class="bottom-cta">
+    <div class="bottom-cta__card">
+      <div>
+        <h3>¿Listo para escoger tu par?</h3>
+        <p class="muted">Entra a la tienda y filtra por talla, precio y estilo.</p>
+      </div>
+
+      <ion-button (click)="goToStore()">
+        Ir a Tienda
+        <ion-icon name="bag-handle-outline" slot="end"></ion-icon>
+      </ion-button>
+    </div>
+  </section>
+
+  <div class="spacer"></div>
+</ion-content>

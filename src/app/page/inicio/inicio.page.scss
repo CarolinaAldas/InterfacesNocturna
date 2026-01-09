@@ -1,0 +1,377 @@
+:host {
+  display: block;
+}
+
+ion-content {
+  --padding-bottom: 24px;
+}
+
+.block {
+  padding: 14px 16px 4px;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 2px 10px;
+
+  h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+  }
+
+  .muted {
+    margin: 6px 0 0;
+    font-size: 12px;
+    opacity: 0.7;
+  }
+}
+
+.muted {
+  opacity: 0.72;
+}
+
+/* HERO */
+.hero {
+  padding: 18px 16px 8px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+
+  background: linear-gradient(
+    180deg,
+    rgba(var(--ion-color-primary-rgb), 0.12),
+    transparent 70%
+  );
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.hero__tag {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 12px;
+  background: rgba(var(--ion-color-primary-rgb), 0.12);
+  color: var(--ion-color-primary);
+  margin: 0 0 10px;
+}
+
+.hero__title {
+  margin: 0 0 8px;
+  font-size: 28px;
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: -0.6px;
+}
+
+.hero__subtitle {
+  margin: 0 0 14px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  --border-radius: 14px;
+  height: 44px;
+  font-weight: 800;
+}
+
+.btn-clear {
+  font-weight: 800;
+  opacity: 0.9;
+}
+
+.hero__art {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.shoe-card {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  border-radius: 18px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.shoe-card__badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-weight: 900;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(var(--ion-color-danger-rgb), 0.12);
+  color: var(--ion-color-danger);
+}
+
+.shoe-card__img {
+  height: 120px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: rgba(var(--ion-color-primary-rgb), 0.10);
+  margin-bottom: 12px;
+
+  ion-icon {
+    font-size: 54px;
+    opacity: 0.95;
+  }
+}
+
+.shoe-card__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+
+  .shoe-card__name {
+    margin: 0;
+    font-weight: 900;
+    letter-spacing: -0.2px;
+  }
+
+  .shoe-card__price {
+    margin: 0;
+    font-weight: 900;
+    color: var(--ion-color-primary);
+  }
+}
+
+/* CHIPS */
+.quick {
+  display: flex;
+  gap: 10px;
+  overflow: auto;
+  padding: 6px 0 2px;
+
+  ion-chip {
+    flex: 0 0 auto;
+    border-radius: 999px;
+    font-weight: 800;
+
+    ion-icon {
+      margin-right: 6px;
+    }
+  }
+}
+
+/* PROMOS */
+.promo-slides {
+  padding-bottom: 10px;
+
+  ion-slide {
+    width: 86%;
+    max-width: 420px;
+  }
+}
+
+.promo-card {
+  width: 100%;
+  border-radius: 18px;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: 1fr 80px;
+  gap: 12px;
+  background: rgba(var(--ion-color-primary-rgb), 0.10);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.promo-card__kicker {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 900;
+  opacity: 0.75;
+}
+
+.promo-card__title {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: -0.2px;
+}
+
+.promo-card__desc {
+  margin: 0 0 10px;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.promo-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 900;
+  font-size: 12px;
+  color: var(--ion-color-primary);
+}
+
+.promo-card__icon {
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.6);
+
+  ion-icon {
+    font-size: 34px;
+  }
+}
+
+/* GRID PRODUCTS */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.product {
+  text-align: left;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.product__img {
+  position: relative;
+  height: 118px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+
+  ion-icon {
+    font-size: 42px;
+    opacity: 0.9;
+  }
+}
+
+.product__pill {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: rgba(var(--ion-color-success-rgb), 0.12);
+  color: var(--ion-color-success);
+}
+
+.product__info {
+  padding: 10px 2px 0;
+}
+
+.product__name {
+  margin: 0 0 2px;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: -0.2px;
+}
+
+.product__meta {
+  margin: 0 0 8px;
+  font-size: 12px;
+  opacity: 0.72;
+}
+
+.product__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.product__price {
+  margin: 0;
+  font-weight: 900;
+  color: var(--ion-color-primary);
+}
+
+.product__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 900;
+  font-size: 12px;
+  opacity: 0.85;
+
+  ion-icon {
+    font-size: 14px;
+  }
+}
+
+/* CTA */
+.bottom-cta {
+  padding: 10px 16px 0;
+}
+
+.bottom-cta__card {
+  border-radius: 18px;
+  padding: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+
+  h3 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: -0.2px;
+  }
+
+  p {
+    margin: 0;
+    font-size: 12px;
+  }
+
+  ion-button {
+    --border-radius: 14px;
+    height: 40px;
+    font-weight: 900;
+    flex: 0 0 auto;
+  }
+}
+
+.spacer {
+  height: 24px;
+}
+
+/* Responsive */
+@media (min-width: 520px) {
+  .hero {
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+  }
+
+  .hero__art {
+    justify-content: flex-end;
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
